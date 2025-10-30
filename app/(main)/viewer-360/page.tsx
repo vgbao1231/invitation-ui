@@ -4,12 +4,14 @@ import { useEffect, useRef } from 'react';
 import 'photo-sphere-viewer/dist/photo-sphere-viewer.css';
 import 'photo-sphere-viewer/dist/plugins/markers.css';
 import { Viewer } from 'photo-sphere-viewer';
-import { useParams } from 'next/navigation';
 
 const view360 = [
   {
     id: 1,
-    image: '/360-views/360-masteri-park-place1.jpg',
+    image: '/360-views/360 Sun Nha Trang.jpg',
+    // image: '/360-views/360 Sun Nha Trang (1).jpg',
+    // image:
+    //   '/360-views/360 Sun Nha Trang_LE_upscale_ultra_size_of_changes_10_intensity_10.jpg',
     markers: [],
   },
 ];
@@ -17,7 +19,6 @@ const view360 = [
 export default function Viewer360() {
   const viewerRef = useRef<HTMLDivElement>(null);
   const isViewerInitialized = useRef(false);
-  const params = useParams();
 
   useEffect(() => {
     if (isViewerInitialized.current) return;
@@ -56,7 +57,7 @@ export default function Viewer360() {
           latitude: marker.latitude,
           html: markerHtml,
           tooltip: marker.tooltip,
-          scale: [0.5, 2],
+          scale: [0.5, 6],
           data: { panoramaTargetId: targetId }, // Sử dụng ID để liên kết
         };
       });
@@ -78,6 +79,8 @@ export default function Viewer360() {
         panorama: initialPanorama.image, // Panorama ban đầu
         plugins: [[MarkersPlugin, {}]], // Chỉ cần khởi tạo plugin
         autorotateSpeed: '1rpm',
+        maxFov: 90, // Đặt maxFov thành 90 độ (mức zoom rất mạnh)
+        minFov: 20, // Đặt minFov thành 30 độ (mức zoom rất xa)
       });
 
       viewer.startAutorotate();
